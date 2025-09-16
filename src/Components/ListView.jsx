@@ -1,6 +1,14 @@
-import React from "react";
+import React , {useState} from "react";
+import { FiLink } from "react-icons/fi";
 
 const ListView = ({ data, selectedTab }) => {
+
+  const [hoveredId, setHoveredId] = useState(null);
+
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+    alert("Link copied!");
+  };
   const renderIcon = (item) => {
     switch (item.tabType) {
       case "people":
@@ -94,17 +102,35 @@ const ListView = ({ data, selectedTab }) => {
         .map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded-md transition-colors duration-200 cursor-pointer"
+            className="flex items-center justify-between p-2 hover:bg-gray-100 rounded-md transition-colors duration-200 cursor-pointer"
+            onMouseEnter={() => setHoveredId(item.id)}
+            onMouseLeave={() => setHoveredId(null)}
           >
-            {renderIcon(item)}
-            <div className="flex flex-col items-start overflow-hidden">
-              <span className="text-sm font-semiBold truncate">
-                {item.name}
-              </span>
-              {renderSubtext(item)}
+            {/* Left side */}
+            <div className="flex items-center gap-3 overflow-hidden">
+              {renderIcon(item)}
+              <div className="flex flex-col items-start overflow-hidden">
+                <span className="text-sm font-semibold truncate">
+                  {item.name}
+                </span>
+                {renderSubtext(item)}
+              </div>
             </div>
+
+            {hoveredId === item.id && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  copyToClipboard(item.link); // assuming each item has a "link"
+                }}
+                className="p-1 rounded-full hover:bg-gray-200 transition"
+              >
+                <FiLink className="w-4 h-4 text-gray-600" />
+              </button>
+            )}
           </div>
         ))}
+
       {data.filter((e) =>
         selectedTab === "all" ? true : e.tabType === selectedTab
       ).length === 0 && (

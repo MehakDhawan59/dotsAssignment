@@ -46,7 +46,7 @@ const Tabs = ({
       </div>
 
       {/* mobile tabs */}
-      <div className="md:hidden flex relative mt-2">
+      <div className="md:hidden flex relative mt-2 overflow-y-auto">
         <div className="flex flex-col gap-2 min-w-[80px]">
           {tabs
             .filter((each) => each.enabled)
@@ -76,7 +76,7 @@ const Tabs = ({
           <div className="md:hidden flex mt-4 cursor-pointer absolute bottom-18 left-0">
             <button
               onClick={() => setOpenSettings(!openSettings)}
-              className="flex gap-1 text-sm cursor-pointer"
+              className="flex gap-1 text-sm cursor-pointer items-center"
             >
               Settings <CiSettings className="w-4 h-4" />
             </button>
